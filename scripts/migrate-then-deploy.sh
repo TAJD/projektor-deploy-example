@@ -13,7 +13,7 @@ if out="$($WRANGLER d1 migrations list DB --remote --config "$CONFIG" 2>&1)"; th
 	migrate
 	echo "==> Deploying Worker"
 	$WRANGLER deploy --config "$CONFIG"
-elif grep -q "Couldn't find a D1 DB" <<<"$out"; then
+elif grep -qE "Couldn't find (a|an auto-provisioned) D1 DB named" <<<"$out"; then
 	echo "==> First deploy: deploying Worker (creates the D1 database, KV namespace and R2 bucket by name)"
 	$WRANGLER deploy --config "$CONFIG"
 	migrate

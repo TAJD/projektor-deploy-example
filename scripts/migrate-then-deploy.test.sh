@@ -13,6 +13,8 @@ if [ "$1 $2 $3" = "d1 migrations list" ]; then
 	case "$MODE" in
 		upgrade) echo "No migrations to apply"; exit 0 ;;
 		first) echo "Couldn't find a D1 DB named 'projektor' (bound as 'DB') in the API." >&2; exit 1 ;;
+		first-auto) echo "Couldn't find an auto-provisioned D1 DB named 'projektor-db' in the API." >&2; exit 1 ;;
+		no-binding) echo "Couldn't find a D1 DB with the name or binding 'DB' in your wrangler.toml file." >&2; exit 1 ;;
 		auth) echo "Authentication error [code: 10000]" >&2; exit 1 ;;
 	esac
 fi
@@ -36,6 +38,8 @@ run() {
 
 run upgrade "d1 migrations apply|deploy --config cfg.toml"
 run first "deploy --config cfg.toml|d1 migrations apply"
+run first-auto "deploy --config cfg.toml|d1 migrations apply"
+run no-binding "|exit"
 run auth "|exit"
 
 exit "$fails"
