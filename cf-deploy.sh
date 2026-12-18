@@ -4,6 +4,9 @@ set -euo pipefail
 WRANGLER="${WRANGLER:-npx wrangler}"
 CONFIG="${CONFIG:-wrangler.jsonc}"
 
+bash ./cf-build.sh
+export PROJEKTOR_VERSION="$(cat vendor/VERSION)"
+
 WRANGLER="$WRANGLER" bash ./scripts/migrate-then-deploy.sh "$CONFIG"
 
 if ! $WRANGLER secret list --config "$CONFIG" 2>/dev/null | grep -q '"JWT_SECRET"'; then
