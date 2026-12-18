@@ -73,13 +73,7 @@ else
   }
 fi
 
-# ── Deploy (auto-provisions any missing D1/KV/R2 by name) ────────────────────
-echo "==> Deploying Worker (auto-provisions missing resources)"
-$WRANGLER deploy --config wrangler.toml
-
-# ── Apply D1 migrations by BINDING name (works regardless of DB name) ────────
-echo "==> Applying D1 migrations (remote)"
-$WRANGLER d1 migrations apply DB --remote --config wrangler.toml
+WRANGLER="$WRANGLER" bash ./scripts/migrate-then-deploy.sh wrangler.toml
 
 # ── Set JWT_SECRET once (persists across deploys) ────────────────────────────
 if ! $WRANGLER secret list --config wrangler.toml 2>/dev/null | grep -q '"JWT_SECRET"'; then
