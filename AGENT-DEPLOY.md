@@ -47,10 +47,13 @@ ADMIN_EMAILS=you@example.com \
 1. **Fetch** the pinned release artifact (`gh release download`) into `./vendor`.
 2. **Generate** a binding-only `wrangler.toml` — D1/KV/R2 declared with **no IDs**
    (only created on first run, so re-runs preserve any edits you made).
-3. **`wrangler deploy`** — Cloudflare provisions the missing D1/KV/R2 **by name**,
-   binds them to the Worker, and deploys.
-4. **`wrangler d1 migrations apply DB --remote`** — migrations run against the
+3. **`wrangler d1 migrations apply DB --remote`** — migrations run against the
    **binding** `DB`; wrangler resolves it by name, so no `database_id` is needed.
+   They apply before the new Worker goes live, which projektor's releases assume.
+4. **`wrangler deploy`** — deploys the Worker.
+
+On the first run there is no database yet, so steps 3 and 4 swap: `wrangler deploy`
+provisions the missing D1/KV/R2 **by name** and binds them, then the migrations run.
 5. **`wrangler secret put JWT_SECRET`** — a random secret is generated and set once
    (skipped if one already exists; it persists across future deploys).
 

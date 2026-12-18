@@ -38,6 +38,9 @@ jobs:
       - name: Install wrangler
         run: npm install
 
+      - name: Test migrate-then-deploy ordering
+        run: bash scripts/migrate-then-deploy.test.sh
+
       - name: Fetch release
         run: |
           set -euo pipefail
